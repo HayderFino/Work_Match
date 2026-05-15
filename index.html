@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Match — Soluciones de Conexión Laboral</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --navy: #013469;
+            --green: #058154;
+            --gold: #F9ECAF;
+            --navy-light: #0a4d9e;
+            --green-light: #07a06a;
+            --gold-dark: #e8d47a;
+            --white: #ffffff;
+            --off: #f7f9fc;
+            --text: #0d1f3c;
+            --muted: #5a6a85;
+            --card-bg: #ffffff;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Syne', sans-serif;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 5%;
+            background: rgba(1, 52, 105, 0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(249, 236, 175, 0.15);
+            animation: slideDown .5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo-nav {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--gold);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .logo-text {
+            color: var(--white);
+        }
+
+        .logo-text strong {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .logo-text span {
+            font-size: .7rem;
+            color: var(--gold);
+            letter-spacing: .08em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, .75);
+            text-decoration: none;
+            font-size: .9rem;
+            font-weight: 500;
+            transition: color .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-cta {
+            background: var(--green);
+            color: var(--white);
+            border: none;
+            padding: .6rem 1.4rem;
+            border-radius: 8px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: .85rem;
+            cursor: pointer;
+            transition: background .2s, transform .15s;
+        }
+
+        .nav-cta:hover {
+            background: var(--green-light);
+            transform: translateY(-1px);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 8rem 5% 4rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 60% at 80% 50%, rgba(5, 129, 84, .25) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(249, 236, 175, .08) 0%, transparent 50%);
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            opacity: .04;
+            background-image: linear-gradient(rgba(255, 255, 255, .5) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, .5) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            animation: fadeUp .8s .2s both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            background: rgba(249, 236, 175, .12);
+            border: 1px solid rgba(249, 236, 175, .3);
+            color: var(--gold);
+            padding: .4rem 1rem;
+            border-radius: 100px;
+            font-size: .8rem;
+            font-weight: 600;
+            letter-spacing: .06em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.12;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 .accent {
+            color: var(--gold);
+        }
+
+        .hero h1 .green-accent {
+            color: #0ab57a;
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, .7);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            max-width: 480px;
+            margin-bottom: 2.2rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: var(--white);
+            padding: .85rem 2rem;
+            border-radius: 10px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: .95rem;
+            border: none;
+            cursor: pointer;
+            transition: background .2s, transform .2s, box-shadow .2s;
+            box-shadow: 0 4px 20px rgba(5, 129, 84, .4);
+        }
+
+        .btn-primary:hover {
+            background: var(--green-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(5, 129, 84, .5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            padding: .85rem 2rem;
+            border-radius: 10px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: .95rem;
+            border: 2px solid rgba(255, 255, 255, .3);
+            cursor: pointer;
+            transition: border-color .2s, background .2s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            background: rgba(249, 236, 175, .06);
+            color: var(--gold);
+        }
+
+        .hero-visual {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: min(420px, 40vw);
+            animation: fadeUp .8s .45s both;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, .07);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(249, 236, 175, .15);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, .6);
+            font-size: .75rem;
+            margin-top: .2rem;
+        }
+
+        .match-visual {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .match-side {
+            flex: 1;
+            background: rgba(255, 255, 255, .05);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .match-side .icon {
+            font-size: 2rem;
+            margin-bottom: .5rem;
+            display: block;
+        }
+
+        .match-side p {
+            color: rgba(255, 255, 255, .8);
+            font-size: .8rem;
+            font-weight: 600;
+        }
+
+        .match-arrow {
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+
+        /* ── SECTIONS COMMON ── */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-label {
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: .75rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .section-sub {
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 560px;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        /* ── HOW IT WORKS ── */
+        .how {
+            background: var(--off);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .step-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.8rem;
+            border: 1px solid #e8edf5;
+            position: relative;
+            overflow: hidden;
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(1, 52, 105, .1);
+        }
+
+        .step-num {
+            font-family: 'Syne', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: rgba(1, 52, 105, .06);
+            position: absolute;
+            top: .5rem;
+            right: 1rem;
+            line-height: 1;
+        }
+
+        .step-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .step-card:nth-child(1) .step-icon {
+            background: rgba(1, 52, 105, .1);
+        }
+
+        .step-card:nth-child(2) .step-icon {
+            background: rgba(5, 129, 84, .1);
+        }
+
+        .step-card:nth-child(3) .step-icon {
+            background: rgba(249, 236, 175, .5);
+        }
+
+        .step-card:nth-child(4) .step-icon {
+            background: rgba(1, 52, 105, .07);
+        }
+
+        .step-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: .5rem;
+        }
+
+        .step-card p {
+            color: var(--muted);
+            font-size: .88rem;
+            line-height: 1.6;
+        }
+
+        /* ── SERVICES ── */
+        .services {
+            background: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            border-radius: 18px;
+            padding: 2rem;
+            border: 1.5px solid #e0e8f0;
+            position: relative;
+            overflow: hidden;
+            transition: transform .3s, box-shadow .3s, border-color .3s;
+            cursor: default;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 50px rgba(1, 52, 105, .12);
+            border-color: var(--navy);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-radius: 18px 18px 0 0;
+        }
+
+        .service-card:nth-child(1)::before {
+            background: var(--navy);
+        }
+
+        .service-card:nth-child(2)::before {
+            background: var(--green);
+        }
+
+        .service-card:nth-child(3)::before {
+            background: var(--gold-dark);
+        }
+
+        .service-card:nth-child(4)::before {
+            background: linear-gradient(90deg, var(--navy), var(--green));
+        }
+
+        .service-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: .6rem;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: .88rem;
+            line-height: 1.65;
+        }
+
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .4rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            background: var(--off);
+            color: var(--navy);
+            padding: .25rem .7rem;
+            border-radius: 100px;
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .03em;
+        }
+
+        /* ── FOR WHO ── */
+        .for-who {
+            background: var(--navy);
+            color: var(--white);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .for-who .section-label {
+            color: var(--gold);
+        }
+
+        .for-who .section-title {
+            color: var(--white);
+        }
+
+        .for-who .section-sub {
+            color: rgba(255, 255, 255, .65);
+        }
+
+        .for-who-bg {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(5, 129, 84, .2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .audience-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            max-width: 780px;
+        }
+
+        .audience-card {
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 16px;
+            padding: 1.8rem;
+            transition: background .3s, border-color .3s;
+            cursor: default;
+        }
+
+        .audience-card:hover {
+            background: rgba(255, 255, 255, .1);
+            border-color: rgba(249, 236, 175, .3);
+        }
+
+        .audience-card .icon {
+            font-size: 2rem;
+            margin-bottom: .8rem;
+            display: block;
+        }
+
+        .audience-card h3 {
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--gold);
+            margin-bottom: .5rem;
+        }
+
+        .audience-card p {
+            color: rgba(255, 255, 255, .65);
+            font-size: .88rem;
+            line-height: 1.6;
+        }
+
+        .audience-card ul {
+            list-style: none;
+            margin-top: .8rem;
+        }
+
+        .audience-card ul li {
+            color: rgba(255, 255, 255, .7);
+            font-size: .85rem;
+            padding: .3rem 0;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .audience-card ul li::before {
+            content: '→';
+            color: var(--green-light);
+            font-weight: 700;
+        }
+
+        /* ── CANVAS / VALUE PROP ── */
+        .canvas {
+            background: var(--off);
+        }
+
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .canvas-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 1.5rem;
+            border: 1.5px solid #e0e8f0;
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .canvas-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(1, 52, 105, .1);
+        }
+
+        .canvas-card.highlight {
+            background: var(--navy);
+            border-color: var(--navy);
+        }
+
+        .canvas-card.highlight h3,
+        .canvas-card.highlight p,
+        .canvas-card.highlight .cv-label {
+            color: rgba(255, 255, 255, .9);
+        }
+
+        .canvas-card.highlight .cv-label {
+            color: var(--gold);
+        }
+
+        .cv-label {
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: .5rem;
+        }
+
+        .canvas-card h3 {
+            font-size: .95rem;
+            font-weight: 800;
+            margin-bottom: .4rem;
+        }
+
+        .canvas-card p {
+            font-size: .82rem;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .canvas-card.highlight p {
+            color: rgba(255, 255, 255, .7);
+        }
+
+        /* ── TESTIMONIALS ── */
+        .testimonials {
+            background: var(--white);
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .test-card {
+            background: var(--off);
+            border-radius: 16px;
+            padding: 1.8rem;
+            border: 1.5px solid #edf0f7;
+            transition: transform .3s;
+        }
+
+        .test-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stars {
+            color: #f5c842;
+            font-size: 1rem;
+            letter-spacing: .1em;
+            margin-bottom: .8rem;
+        }
+
+        .test-card p {
+            color: var(--text);
+            font-size: .9rem;
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 1.2rem;
+        }
+
+        .test-author {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--white);
+            font-size: .85rem;
+        }
+
+        .avatar.a {
+            background: var(--navy);
+        }
+
+        .avatar.b {
+            background: var(--green);
+        }
+
+        .avatar.c {
+            background: var(--gold-dark);
+            color: var(--navy);
+        }
+
+        .author-info strong {
+            font-size: .88rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .author-info span {
+            font-size: .77rem;
+            color: var(--muted);
+        }
+
+        /* ── PRICING ── */
+        .pricing {
+            background: var(--off);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+        }
+
+        .price-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1.5px solid #e0e8f0;
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 50px rgba(1, 52, 105, .12);
+        }
+
+        .price-card.featured {
+            background: var(--navy);
+            border-color: var(--navy);
+        }
+
+        .price-card.featured h3,
+        .price-card.featured .price-amt,
+        .price-card.featured .price-per,
+        .price-card.featured li {
+            color: var(--white);
+        }
+
+        .price-card.featured .price-sub {
+            color: rgba(255, 255, 255, .6);
+        }
+
+        .price-card.featured li::before {
+            color: var(--gold);
+        }
+
+        .price-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--navy);
+            font-size: .7rem;
+            font-weight: 800;
+            letter-spacing: .06em;
+            padding: .3rem .8rem;
+            border-radius: 100px;
+            margin-bottom: 1rem;
+        }
+
+        .price-card h3 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: .3rem;
+        }
+
+        .price-sub {
+            color: var(--muted);
+            font-size: .82rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .price-amt {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 800;
+        }
+
+        .price-per {
+            font-size: .8rem;
+            color: var(--muted);
+            margin-bottom: 1.4rem;
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin-bottom: 1.8rem;
+        }
+
+        .price-card ul li {
+            font-size: .88rem;
+            padding: .4rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: .5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, .04);
+        }
+
+        .price-card.featured ul li {
+            border-bottom-color: rgba(255, 255, 255, .07);
+        }
+
+        .price-card ul li::before {
+            content: '✓';
+            color: var(--green);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .price-btn {
+            width: 100%;
+            padding: .85rem;
+            border-radius: 10px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: .9rem;
+            cursor: pointer;
+            transition: all .2s;
+            border: 2px solid;
+        }
+
+        .price-btn.outline-btn {
+            background: transparent;
+            color: var(--navy);
+            border-color: var(--navy);
+        }
+
+        .price-btn.outline-btn:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .price-btn.solid-btn {
+            background: var(--green);
+            color: var(--white);
+            border-color: var(--green);
+        }
+
+        .price-btn.solid-btn:hover {
+            background: var(--green-light);
+            border-color: var(--green-light);
+        }
+
+        /* ── CTA SECTION ── */
+        .cta-section {
+            background: linear-gradient(135deg, var(--green) 0%, #046d45 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 5%;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, .8);
+            font-size: 1rem;
+            max-width: 480px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .cta-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-white {
+            background: var(--white);
+            color: var(--green);
+            padding: .9rem 2.2rem;
+            border-radius: 10px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: .95rem;
+            border: none;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .15);
+        }
+
+        .cta-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .2);
+        }
+
+        .cta-gold {
+            background: transparent;
+            color: var(--white);
+            padding: .9rem 2.2rem;
+            border-radius: 10px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: .95rem;
+            border: 2px solid rgba(255, 255, 255, .5);
+            cursor: pointer;
+            transition: border-color .2s, background .2s;
+        }
+
+        .cta-gold:hover {
+            border-color: var(--white);
+            background: rgba(255, 255, 255, .08);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #010f22;
+            color: rgba(255, 255, 255, .65);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo-text {
+            color: var(--white);
+        }
+
+        .footer-brand .logo-text strong {
+            font-size: 1.1rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, .5);
+            font-size: .85rem;
+            line-height: 1.7;
+            margin-top: 1rem;
+            max-width: 260px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            color: var(--white);
+            font-size: .9rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: .5rem;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, .5);
+            text-decoration: none;
+            font-size: .85rem;
+            transition: color .2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, .07);
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            font-size: .8rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: .75rem;
+        }
+
+        .social-link {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, .07);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, .6);
+            text-decoration: none;
+            font-size: .9rem;
+            transition: background .2s, color .2s;
+        }
+
+        .social-link:hover {
+            background: var(--green);
+            color: var(--white);
+        }
+
+        /* ── MODAL ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 480px;
+            width: 100%;
+            animation: scaleIn .3s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(.9);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: .4rem;
+        }
+
+        .modal p {
+            color: var(--muted);
+            font-size: .9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-tabs {
+            display: flex;
+            gap: .5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-tab {
+            flex: 1;
+            padding: .6rem;
+            border-radius: 8px;
+            border: 2px solid #e0e8f0;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: .85rem;
+            color: var(--muted);
+            transition: all .2s;
+        }
+
+        .modal-tab.active {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: var(--white);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: .82rem;
+            font-weight: 600;
+            margin-bottom: .4rem;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: .75rem 1rem;
+            border-radius: 10px;
+            border: 1.5px solid #e0e8f0;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .9rem;
+            outline: none;
+            transition: border-color .2s;
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--navy);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .modal-submit {
+            width: 100%;
+            padding: .9rem;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: .95rem;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+            margin-top: .5rem;
+        }
+
+        .modal-submit:hover {
+            background: var(--navy-light);
+            transform: translateY(-1px);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--off);
+            border: none;
+            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            transition: background .2s;
+        }
+
+        .modal-close:hover {
+            background: #e0e8f0;
+        }
+
+        .modal {
+            position: relative;
+        }
+
+        /* ── TOAST ── */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--text);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-size: .88rem;
+            font-weight: 500;
+            display: none;
+            align-items: center;
+            gap: .75rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .2);
+            z-index: 2000;
+            animation: slideRight .4s ease;
+            max-width: 320px;
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        @keyframes slideRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast .toast-icon {
+            font-size: 1.2rem;
+        }
+
+        /* ── SCROLL ANIMATIONS ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .6s ease, transform .6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .hero-visual {
+                display: none;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .canvas-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .audience-cards {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: .8rem 4%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .canvas-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo-nav">
+            <div class="logo-icon">⚙️</div>
+            <div class="logo-text">
+                <strong>Work Match</strong>
+                <span>SOLUCIONES DE CONEXIÓN LABORAL</span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#como-funciona">¿Cómo funciona?</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#para-quien">Para quién</a></li>
+            <li><a href="#precios">Precios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <button class="nav-cta" onclick="openModal()">Empezar gratis</button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🚀 La plataforma de empleo #1 en Colombia</div>
+            <h1>
+                Conectamos <span class="accent">talento</span><br>
+                con <span class="green-accent">oportunidades</span><br>
+                reales
+            </h1>
+            <p>Work Match es la plataforma inteligente que une a empresas con los mejores candidatos, reduciendo tiempos
+                de selección y aumentando la calidad del match laboral.</p>
+            <div class="hero-btns">
+                <button class="btn-primary" onclick="openModal()">Publicar vacante gratis</button>
+                <button class="btn-outline" onclick="openModal('candidato')">Soy candidato →</button>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-card">
+                <div class="match-visual">
+                    <div class="match-side">
+                        <span class="icon">👤</span>
+                        <p>Candidato</p>
+                    </div>
+                    <div class="match-arrow">⟺</div>
+                    <div class="match-side">
+                        <span class="icon">🏢</span>
+                        <p>Empresa</p>
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-num">+2K</div>
+                        <div class="stat-label">Empresas activas</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">+15K</div>
+                        <div class="stat-label">Candidatos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">87%</div>
+                        <div class="stat-label">Tasa de match exitoso</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">72h</div>
+                        <div class="stat-label">Tiempo promedio</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="como-funciona">
+        <div class="section-header reveal">
+            <div class="section-label">Proceso simple</div>
+            <h2 class="section-title">¿Cómo funciona Work Match?</h2>
+            <p class="section-sub">En 4 pasos conectamos tu empresa con el talento ideal, o te ayudamos a encontrar tu
+                próxima oportunidad laboral.</p>
+        </div>
+        <div class="steps">
+            <div class="step-card reveal">
+                <div class="step-num">01</div>
+                <div class="step-icon">📝</div>
+                <h3>Registra tu perfil</h3>
+                <p>Crea tu perfil como empresa o candidato en minutos. Carga tu hoja de vida o describe el puesto que
+                    necesitas cubrir.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-num">02</div>
+                <div class="step-icon">🔍</div>
+                <h3>Análisis inteligente</h3>
+                <p>Nuestro algoritmo analiza habilidades, experiencia y expectativas para generar un ranking de
+                    compatibilidad.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-num">03</div>
+                <div class="step-icon">⚡</div>
+                <h3>Conexión directa</h3>
+                <p>Recibe notificaciones de matches relevantes y agenda entrevistas desde la misma plataforma, sin
+                    intermediarios.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-num">04</div>
+                <div class="step-icon">🤝</div>
+                <h3>Contratación exitosa</h3>
+                <p>Formaliza la vinculación con nuestras herramientas de seguimiento y obtén métricas del proceso.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="servicios">
+        <div class="section-header reveal">
+            <div class="section-label">Nuestros servicios</div>
+            <h2 class="section-title">Todo lo que necesitas para conectar bien</h2>
+            <p class="section-sub">Una suite completa de herramientas diseñadas para hacer el proceso de contratación
+                más ágil, justo y efectivo.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <span class="service-icon">🎯</span>
+                <h3>Match Inteligente</h3>
+                <p>Algoritmo de compatibilidad que evalúa competencias técnicas, soft skills y expectativas salariales
+                    para conexiones de alto valor.</p>
+                <div class="service-tags">
+                    <span class="tag">IA</span>
+                    <span class="tag">Compatibilidad</span>
+                    <span class="tag">Ranking</span>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <span class="service-icon">📊</span>
+                <h3>Panel de Empresa</h3>
+                <p>Gestión completa de vacantes, seguimiento de candidatos por etapa y reportes en tiempo real del
+                    proceso de selección.</p>
+                <div class="service-tags">
+                    <span class="tag">Dashboard</span>
+                    <span class="tag">Analytics</span>
+                    <span class="tag">ATS</span>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <span class="service-icon">👤</span>
+                <h3>Perfil Profesional</h3>
+                <p>Construye un perfil dinámico con portafolio, certificaciones y referencias verificadas que destaque
+                    ante los reclutadores.</p>
+                <div class="service-tags">
+                    <span class="tag">CV Digital</span>
+                    <span class="tag">Verificación</span>
+                    <span class="tag">Portfolio</span>
+                </div>
+            </div>
+            <div class="service-card reveal">
+                <span class="service-icon">💬</span>
+                <h3>Comunicación Integrada</h3>
+                <p>Chat en tiempo real, agendamiento de entrevistas virtuales y notificaciones automáticas en cada etapa
+                    del proceso.</p>
+                <div class="service-tags">
+                    <span class="tag">Mensajería</span>
+                    <span class="tag">Entrevistas</span>
+                    <span class="tag">Notificaciones</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOR WHO -->
+    <section class="for-who" id="para-quien">
+        <div class="for-who-bg"></div>
+        <div class="section-header reveal">
+            <div class="section-label">Para quién es</div>
+            <h2 class="section-title">Diseñado para todos los actores del mercado laboral</h2>
+            <p class="section-sub">Ya seas una empresa en crecimiento o un profesional buscando su próximo reto, Work
+                Match tiene una solución para ti.</p>
+        </div>
+        <div class="audience-cards reveal">
+            <div class="audience-card">
+                <span class="icon">🏢</span>
+                <h3>Empresas y Empleadores</h3>
+                <p>Reduce el tiempo y costo de selección con candidatos pre-filtrados y verificados.</p>
+                <ul>
+                    <li>PyMEs en crecimiento</li>
+                    <li>Grandes corporaciones</li>
+                    <li>Agencias de RRHH</li>
+                    <li>Startups tech</li>
+                </ul>
+            </div>
+            <div class="audience-card">
+                <span class="icon">🎓</span>
+                <h3>Candidatos y Profesionales</h3>
+                <p>Accede a vacantes que realmente se ajustan a tu perfil, sin enviar hojas de vida al vacío.</p>
+                <ul>
+                    <li>Recién egresados</li>
+                    <li>Profesionales con experiencia</li>
+                    <li>Técnicos y tecnólogos</li>
+                    <li>Trabajadores independientes</li>
+                </ul>
+            </div>
+            <div class="audience-card">
+                <span class="icon">🌐</span>
+                <h3>Sectores Clave</h3>
+                <p>Especialización en los sectores con mayor demanda de talento en Colombia.</p>
+                <ul>
+                    <li>Comercio y ventas</li>
+                    <li>Tecnología e IT</li>
+                    <li>Salud y bienestar</li>
+                    <li>Logística y manufactura</li>
+                </ul>
+            </div>
+            <div class="audience-card">
+                <span class="icon">📍</span>
+                <h3>Cobertura Nacional</h3>
+                <p>Presencia en los principales centros de empleo del país con expansión regional.</p>
+                <ul>
+                    <li>Bogotá D.C.</li>
+                    <li>Medellín y Antioquia</li>
+                    <li>Tunja y Boyacá</li>
+                    <li>Otras ciudades principales</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CANVAS MODEL -->
+    <section class="canvas" id="modelo">
+        <div class="section-header reveal">
+            <div class="section-label">Modelo de negocio</div>
+            <h2 class="section-title">Lienzo Canvas de Work Match</h2>
+            <p class="section-sub">Un modelo sólido e interconectado donde cada bloque impulsa y sostiene a los demás.
+            </p>
+        </div>
+        <div class="canvas-grid reveal">
+            <div class="canvas-card">
+                <div class="cv-label">Socios Clave</div>
+                <h3>Alianzas Estratégicas</h3>
+                <p>Universidades, SENA, cámaras de comercio, plataformas de evaluación y aliados tecnológicos.</p>
+            </div>
+            <div class="canvas-card">
+                <div class="cv-label">Actividades Clave</div>
+                <h3>Lo que hacemos</h3>
+                <p>Desarrollo de plataforma, algoritmo de matching, verificación de perfiles y soporte al cliente.</p>
+            </div>
+            <div class="canvas-card highlight">
+                <div class="cv-label">Propuesta de Valor</div>
+                <h3>Conexión laboral eficiente y de calidad</h3>
+                <p>Reducimos el tiempo de contratación en 60% conectando el talento correcto con la empresa correcta.
+                </p>
+            </div>
+            <div class="canvas-card">
+                <div class="cv-label">Recursos Clave</div>
+                <h3>Nuestros activos</h3>
+                <p>Plataforma tecnológica, base de datos de candidatos, equipo especializado en selección y datos.</p>
+            </div>
+            <div class="canvas-card">
+                <div class="cv-label">Relación con Clientes</div>
+                <h3>Cómo los atendemos</h3>
+                <p>Autoservicio con soporte dedicado, onboarding personalizado y acompañamiento en el proceso.</p>
+            </div>
+            <div class="canvas-card">
+                <div class="cv-label">Segmentos</div>
+                <h3>A quién servimos</h3>
+                <p>Empresas que contratan y profesionales en búsqueda activa o pasiva de empleo.</p>
+            </div>
+            <div class="canvas-card">
+                <div class="cv-label">Canales</div>
+                <h3>Cómo llegamos</h3>
+                <p>Web, app móvil, redes sociales, alianzas institucionales y marketing de contenido.</p>
+            </div>
+            <div class="canvas-card">
+                <div class="cv-label">Estructura de Costos</div>
+                <h3>Nuestros costos</h3>
+                <p>Infraestructura tecnológica, equipo humano, marketing digital y operaciones de soporte.</p>
+            </div>
+            <div class="canvas-card">
+                <div class="cv-label">Fuentes de Ingreso</div>
+                <h3>Cómo generamos valor</h3>
+                <p>Suscripciones empresariales, publicación de vacantes premium y servicios de headhunting.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <div class="section-header reveal">
+            <div class="section-label">Testimonios</div>
+            <h2 class="section-title">Lo que dicen quienes ya nos usan</h2>
+        </div>
+        <div class="test-grid">
+            <div class="test-card reveal">
+                <div class="stars">★★★★★</div>
+                <p>"En menos de una semana encontramos al candidato ideal para nuestra área comercial. El proceso fue
+                    transparente y muy ágil."</p>
+                <div class="test-author">
+                    <div class="avatar a">JM</div>
+                    <div class="author-info">
+                        <strong>Juliana Mora</strong>
+                        <span>Directora de RRHH · Distribuidora Nacional</span>
+                    </div>
+                </div>
+            </div>
+            <div class="test-card reveal">
+                <div class="stars">★★★★★</div>
+                <p>"Como candidata, me impresionó que las ofertas que me llegaron eran realmente acordes a mi perfil.
+                    Encontré trabajo en 10 días."</p>
+                <div class="test-author">
+                    <div class="avatar b">LC</div>
+                    <div class="author-info">
+                        <strong>Laura Castaño</strong>
+                        <span>Analista Financiera · Bogotá</span>
+                    </div>
+                </div>
+            </div>
+            <div class="test-card reveal">
+                <div class="stars">★★★★☆</div>
+                <p>"Redujimos nuestro tiempo de selección de 45 a 12 días. El panel de seguimiento de candidatos es muy
+                    intuitivo y completo."</p>
+                <div class="test-author">
+                    <div class="avatar c">CA</div>
+                    <div class="author-info">
+                        <strong>Carlos Aldana</strong>
+                        <span>CEO · Startup Logística</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="precios">
+        <div class="section-header reveal">
+            <div class="section-label">Planes</div>
+            <h2 class="section-title">Precios claros, sin sorpresas</h2>
+            <p class="section-sub">Elige el plan que se adapta al tamaño y necesidades de tu empresa.</p>
+        </div>
+        <div class="pricing-grid reveal">
+            <div class="price-card">
+                <h3>Básico</h3>
+                <div class="price-sub">Para emprendedores y PyMEs pequeñas</div>
+                <div class="price-amt">Gratis</div>
+                <div class="price-per">Para siempre</div>
+                <ul>
+                    <li>1 vacante activa</li>
+                    <li>Hasta 20 candidatos por vacante</li>
+                    <li>Perfil de empresa básico</li>
+                    <li>Chat con candidatos</li>
+                </ul>
+                <button class="price-btn outline-btn" onclick="openModal('empresa')">Comenzar gratis</button>
+            </div>
+            <div class="price-card featured">
+                <div class="price-badge">MÁS POPULAR</div>
+                <h3>Profesional</h3>
+                <div class="price-sub">Para empresas en crecimiento</div>
+                <div class="price-amt">$299.000</div>
+                <div class="price-per">COP / mes</div>
+                <ul>
+                    <li>10 vacantes activas</li>
+                    <li>Candidatos ilimitados</li>
+                    <li>Match inteligente con IA</li>
+                    <li>Panel de analytics</li>
+                    <li>Soporte prioritario</li>
+                </ul>
+                <button class="price-btn solid-btn" onclick="openModal('empresa')">Empezar ahora</button>
+            </div>
+            <div class="price-card">
+                <h3>Corporativo</h3>
+                <div class="price-sub">Para grandes empresas</div>
+                <div class="price-amt">$790.000</div>
+                <div class="price-per">COP / mes</div>
+                <ul>
+                    <li>Vacantes ilimitadas</li>
+                    <li>Headhunting dedicado</li>
+                    <li>API e integraciones</li>
+                    <li>Gerente de cuenta</li>
+                    <li>Reportes personalizados</li>
+                </ul>
+                <button class="price-btn outline-btn" onclick="openModal('empresa')">Contactar ventas</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="contacto">
+        <h2>¿Listo para encontrar tu match?</h2>
+        <p>Únete a más de 2.000 empresas y 15.000 candidatos que ya confían en Work Match para sus procesos laborales.
+        </p>
+        <div class="cta-btns">
+            <button class="cta-white" onclick="openModal('empresa')">Publicar mi primera vacante</button>
+            <button class="cta-gold" onclick="openModal('candidato')">Buscar empleo ahora</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo-nav">
+                    <div class="logo-icon">⚙️</div>
+                    <div class="logo-text">
+                        <strong>Work Match</strong>
+                        <span>SOLUCIONES DE CONEXIÓN LABORAL</span>
+                    </div>
+                </div>
+                <p>Conectamos el talento correcto con las empresas correctas, haciendo el mercado laboral más eficiente
+                    y justo para todos.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Plataforma</h4>
+                <ul>
+                    <li><a href="#">¿Cómo funciona?</a></li>
+                    <li><a href="#">Para empresas</a></li>
+                    <li><a href="#">Para candidatos</a></li>
+                    <li><a href="#">Precios</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Compañía</h4>
+                <ul>
+                    <li><a href="#">Quiénes somos</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Prensa</a></li>
+                    <li><a href="#">Trabaja con nosotros</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Términos de uso</a></li>
+                    <li><a href="#">Privacidad</a></li>
+                    <li><a href="#">Cookies</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Work Match — Soluciones de Conexión Laboral. Todos los derechos reservados.</p>
+            <div class="social-links">
+                <a class="social-link" href="#" title="LinkedIn">in</a>
+                <a class="social-link" href="#" title="Instagram">ig</a>
+                <a class="social-link" href="#" title="Twitter/X">𝕏</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBg(event)">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h3>Únete a Work Match</h3>
+            <p>Crea tu cuenta gratuita y empieza a conectar hoy mismo.</p>
+            <div class="modal-tabs">
+                <button class="modal-tab active" id="tabEmpresa" onclick="switchTab('empresa')">🏢 Empresa</button>
+                <button class="modal-tab" id="tabCandidato" onclick="switchTab('candidato')">👤 Candidato</button>
+            </div>
+            <div id="formEmpresa">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombre de la empresa</label>
+                        <input type="text" placeholder="Ej: Distribuidora XYZ">
+                    </div>
+                    <div class="form-group">
+                        <label>Sector</label>
+                        <select>
+                            <option>Seleccionar...</option>
+                            <option>Comercio y ventas</option>
+                            <option>Tecnología</option>
+                            <option>Salud</option>
+                            <option>Logística</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Correo corporativo</label>
+                    <input type="email" placeholder="rrhh@empresa.com">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" placeholder="Mínimo 8 caracteres">
+                </div>
+            </div>
+            <div id="formCandidato" style="display:none">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nombre completo</label>
+                        <input type="text" placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label>Área profesional</label>
+                        <select>
+                            <option>Seleccionar...</option>
+                            <option>Comercial / Ventas</option>
+                            <option>Administración</option>
+                            <option>Tecnología</option>
+                            <option>Finanzas</option>
+                            <option>Otro</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Correo electrónico</label>
+                    <input type="email" placeholder="tu@correo.com">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" placeholder="Mínimo 8 caracteres">
+                </div>
+            </div>
+            <button class="modal-submit" onclick="handleSubmit()">Crear cuenta gratis →</button>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span id="toastMsg">¡Registro exitoso! Revisa tu correo.</span>
+    </div>
+
+    <script>
+        // Scroll reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((e, i) => {
+                if (e.isIntersecting) {
+                    setTimeout(() => e.target.classList.add('visible'), i * 80);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Modal
+        function openModal(tab = 'empresa') {
+            document.getElementById('modalOverlay').classList.add('active');
+            switchTab(tab);
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        function closeModalOnBg(e) {
+            if (e.target === document.getElementById('modalOverlay')) closeModal();
+        }
+
+        function switchTab(tab) {
+            document.getElementById('tabEmpresa').classList.toggle('active', tab === 'empresa');
+            document.getElementById('tabCandidato').classList.toggle('active', tab === 'candidato');
+            document.getElementById('formEmpresa').style.display = tab === 'empresa' ? 'block' : 'none';
+            document.getElementById('formCandidato').style.display = tab === 'candidato' ? 'block' : 'none';
+        }
+
+        function handleSubmit() {
+            closeModal();
+            showToast('¡Registro exitoso! Revisa tu correo 📧');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 4000);
+        }
+
+        // Nav active on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            nav.style.boxShadow = window.scrollY > 10 ? '0 2px 20px rgba(0,0,0,.3)' : 'none';
+        });
+    </script>
+</body>
+
+</html>
